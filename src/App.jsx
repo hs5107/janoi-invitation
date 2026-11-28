@@ -167,7 +167,7 @@ export default function App(){
   const [stage,setStage]=useState('closed'), [lb,setLb]=useState(-1), [rev,setRev]=useState(false)
   const [f,setF]=useState({name:'',phone:'',n:1,wish:'',r:{}}), [err,setErr]=useState(false)
   const track=useRef()
-  const open=()=>{if(stage!=='closed')return;setStage('opening');setTimeout(()=>{setStage('gone');scrollTo(0,0)},1900)}
+  const open=()=>{if(stage!=='closed')return;startMusic();window.dispatchEvent(new Event('music:on'));setStage('opening');setTimeout(()=>{setStage('gone');scrollTo(0,0)},1900)}
   useEffect(()=>{document.body.style.overflow=stage==='gone'?'':'hidden'},[stage])
   useEffect(()=>{
     const mk=(sel,th,mg)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:th,rootMargin:mg||'0px'});document.querySelectorAll(sel).forEach(e=>io.observe(e));return io}
